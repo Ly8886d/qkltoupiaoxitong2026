@@ -1,5 +1,4 @@
 import "./VoteSection.css";
-
 function VoteSection({
   account,
   hasVoted,
@@ -10,10 +9,9 @@ function VoteSection({
   onConnectWallet,
 }) {
   const isConnected = Boolean(account);
-  // 计算投票按钮文字与是否被禁用
+  // 计算投票按钮文案与是否被禁用
   let buttonText = "确认投票";
   let isDisabled = false;
-
   if (!isConnected) {
     buttonText = "连接钱包";
     isDisabled = true;
@@ -24,7 +22,6 @@ function VoteSection({
     buttonText = "请选择候选人";
     isDisabled = true;
   }
-
   return (
     <div className="vote-section">
       <div className="section-label">我要投票</div>
@@ -51,10 +48,7 @@ function VoteSection({
         {buttonText}
       </button>
       {/* 链接钱包按钮 */}
-      <button
-        className="connect-wallet-btn"
-        onClick={onConnectWallet}
-      >
+      <button className="connect-wallet-btn" onClick={onConnectWallet}>
         {isConnected ? "断开钱包连接" : "连接MetaMask钱包"}
       </button>
     </div>
